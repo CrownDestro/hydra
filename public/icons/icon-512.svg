@@ -1,0 +1,5 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'>
+  <rect width='512' height='512' rx='100' fill='#050818'/>
+  <circle cx='256' cy='256' r='160' fill='none' stroke='#00d4ff' stroke-width='6' opacity='0.3'/>
+  <text x='256' y='310' font-family='system-ui' font-size='160' font-weight='bold' fill='#00d4ff' text-anchor='middle'>💧</text>
+</svg>
