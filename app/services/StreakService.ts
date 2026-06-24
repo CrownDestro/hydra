@@ -1,4 +1,4 @@
-import { StreakData, WaterLog, DEFAULT_STREAK } from "../types";
+import { StreakData, WaterLog } from "../types";
 
 export function getTodayString(): string {
   return new Date().toISOString().split("T")[0];
@@ -84,7 +84,6 @@ export const StreakService = {
    * Actual log history is preserved; only streak continuity is rechecked.
    */
   onDailyReset(prev: StreakData, logs: WaterLog[], goalMl: number): StreakData {
-    const today = getTodayString();
     const yesterday = getYesterdayString();
 
     // Did user complete yesterday's goal?

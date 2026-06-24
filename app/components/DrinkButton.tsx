@@ -18,7 +18,7 @@ interface Ripple {
 
 export default function DrinkButton({ onDrink, servingMl, isGoalReached }: DrinkButtonProps) {
   const [ripples, setRipples] = useState<Ripple[]>([]);
-  const [droplets, setDroplets] = useState<{ id: number; x: number }[]>([]);
+  const [droplets, setDroplets] = useState<{ id: number; x: number; animY: number; animX: number; duration: number }[]>([]);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const nextId = useRef(0);
 
@@ -35,6 +35,9 @@ export default function DrinkButton({ onDrink, servingMl, isGoalReached }: Drink
       const newDroplets = Array.from({ length: 5 }, () => ({
         id: nextId.current++,
         x: 40 + Math.random() * 20,
+        animY: -(30 + Math.random() * 40),
+        animX: (Math.random() - 0.5) * 60,
+        duration: 0.8 + Math.random() * 0.4,
       }));
       setDroplets((prev) => [...prev, ...newDroplets]);
       setTimeout(
@@ -59,12 +62,12 @@ export default function DrinkButton({ onDrink, servingMl, isGoalReached }: Drink
             style={{ left: `${d.x}%`, top: "10%" }}
             initial={{ y: 0, opacity: 1, scale: 1 }}
             animate={{
-              y: [0, -(30 + Math.random() * 40)],
-              x: [(Math.random() - 0.5) * 60],
+              y: [0, d.animY],
+              x: [d.animX],
               opacity: [1, 0],
               scale: [1, 0.3],
             }}
-            transition={{ duration: 0.8 + Math.random() * 0.4, ease: "easeOut" }}
+            transition={{ duration: d.duration, ease: "easeOut" }}
           >
             <div
               className="w-2 h-3 rounded-full"

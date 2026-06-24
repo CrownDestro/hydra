@@ -24,10 +24,10 @@ export default function ProgressRing({
 
   return (
     <svg
-      width={size}
-      height={size}
+      width="100%"
+      height="100%"
       viewBox={`0 0 ${size} ${size}`}
-      style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }}
+      style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
       <defs>
         <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">

@@ -65,6 +65,7 @@ export function useHydra() {
   useEffect(() => {
     const loaded = StorageService.load();
     const checkedStreak = StreakService.checkOnStartup(loaded.streak);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState({ ...loaded, streak: checkedStreak });
     setMounted(true);
   }, []); // runs once, client-only

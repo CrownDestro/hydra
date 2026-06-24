@@ -19,7 +19,6 @@
 
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { MeshTransmissionMaterial } from "@react-three/drei";
 import * as THREE from "three";
 
 interface WaterBottleProps {
@@ -117,18 +116,18 @@ function BottleGeometry({ progress, justDrank }: WaterBottleProps) {
     <group ref={groupRef} position={[0, -0.9, 0]}>
       {/* Glass bottle shell */}
       <mesh geometry={bottleGeom} castShadow>
-        <MeshTransmissionMaterial
-          backside
-          samples={4}
-          thickness={0.05}
+        <meshPhysicalMaterial
+          transparent
+          side={THREE.DoubleSide}
+          thickness={0.5}
           roughness={0.05}
-          transmission={0.95}
+          transmission={1}
           ior={1.5}
-          chromaticAberration={0.04}
-          color="#a8d8ff"
-          attenuationDistance={0.3}
-          attenuationColor="#00d4ff"
-          envMapIntensity={1.2}
+          clearcoat={1}
+          clearcoatRoughness={0.1}
+          color="#f0f8ff"
+          attenuationDistance={2}
+          attenuationColor="#a8d8ff"
         />
       </mesh>
 
@@ -140,13 +139,13 @@ function BottleGeometry({ progress, justDrank }: WaterBottleProps) {
       >
         <meshStandardMaterial
           ref={waterMatRef}
-          color="#00aaee"
+          color="#00eeff"
           transparent
-          opacity={0.75}
-          roughness={0.1}
+          opacity={0.85}
+          roughness={0.2}
           metalness={0.1}
-          emissive="#0066aa"
-          emissiveIntensity={0.3}
+          emissive="#0088cc"
+          emissiveIntensity={0.6}
         />
       </mesh>
 
@@ -215,7 +214,7 @@ function FloatingDroplets() {
 }
 
 // ─── WebGL unavailable fallback ───────────────────────────────────────────────
-function NoWebGLFallback() {
+function NoWebGLFallback({ progress }: { progress: number }) {
   return (
     <div className="w-full h-full flex items-center justify-center">
       <div className="text-center">
@@ -237,24 +236,18 @@ function NoWebGLFallback() {
   );
 }
 
-// Need progress in scope for the fallback — hoist via closure
-let progress = 0;
-
 export default function WaterBottle3D({ progress: p, justDrank }: WaterBottleProps) {
-  progress = p; // keep fallback in sync
 
   return (
     <div className="w-full h-full">
       <Canvas
-        // scene.background = null → transparent canvas (fixes white rectangle)
-        scene={{ background: null }}
         // gl accepts WebGLRendererParameters in R3F 9
         gl={{ antialias: true, alpha: true, premultipliedAlpha: false }}
-        camera={{ position: [0, 0.5, 3.5], fov: 40 }}
+        camera={{ position: [0, 0.9, 4.2], fov: 42 }}
         // Limit pixel ratio to avoid GPU overload on high-DPI screens
         dpr={[1, 2]}
         // Fallback shown when WebGL context creation fails
-        fallback={<NoWebGLFallback />}
+        fallback={<NoWebGLFallback progress={p} />}
         style={{ background: "transparent", display: "block" }}
       >
         {/*

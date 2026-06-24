@@ -9,10 +9,17 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Hydra",
+    startupImage: [
+      "/icons/icon-512.png"
+    ],
   },
-  other: {
-    "mobile-web-app-capable": "yes",
-    "apple-touch-fullscreen": "yes",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: [
+      { url: "/icons/icon-192.png" },
+      { url: "/icons/icon-192.png", sizes: "152x152" },
+      { url: "/icons/icon-192.png", sizes: "180x180" },
+    ],
   },
 };
 
@@ -35,12 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
-        {/* iOS PWA icons */}
-        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-        <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-192.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png" />
-        <link rel="apple-touch-startup-image" href="/icons/icon-512.png" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
       <body style={{ fontFamily: "var(--font-body)" }}>{children}</body>
     </html>

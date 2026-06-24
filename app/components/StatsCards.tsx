@@ -12,7 +12,7 @@
  *   that depend on the loaded localStorage state.
  */
 
-import { useState, useEffect } from "react";
+
 import { motion } from "framer-motion";
 import { Flame, Droplets, Target, Clock } from "lucide-react";
 import { WaterLog, StreakData, HydraSettings, mlToDisplay } from "../types";
@@ -115,7 +115,9 @@ export default function StatsCards({
             {card.icon}
           </div>
           <div
-            className={`font-bold leading-none mb-1 ${
+            className={`font-bold leading-none mb-1 transition-opacity duration-700 ease-out ${
+              mounted ? "opacity-100" : "opacity-0"
+            } ${
               card.color === "cyan"
                 ? "text-cyan-300"
                 : card.color === "purple"
@@ -129,7 +131,11 @@ export default function StatsCards({
           >
             {card.value}
           </div>
-          <div className="text-white/28 text-xs leading-tight">{card.sub}</div>
+          <div className={`text-white/28 text-xs leading-tight transition-opacity duration-700 ease-out delay-75 ${
+              mounted ? "opacity-100" : "opacity-0"
+            }`}>
+            {card.sub}
+          </div>
         </motion.div>
       ))}
     </div>

@@ -23,6 +23,7 @@ export default function PWABanner() {
     if (alreadyDismissed) return;
 
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window as Window & { MSStream?: unknown }).MSStream;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsIOS(ios);
 
     if (ios) {
@@ -60,17 +61,17 @@ export default function PWABanner() {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed bottom-6 inset-x-4 z-50 max-w-md mx-auto"
-          initial={{ y: 100, opacity: 0, scale: 0.95 }}
+          className="fixed top-6 inset-x-4 lg:inset-x-auto lg:right-6 lg:w-[400px] z-50 max-w-md mx-auto lg:mx-0"
+          initial={{ y: -50, opacity: 0, scale: 0.95 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
-          exit={{ y: 100, opacity: 0, scale: 0.95 }}
+          exit={{ y: -50, opacity: 0, scale: 0.95 }}
           transition={{ type: "spring", stiffness: 350, damping: 30 }}
         >
           <div
             className="glass-strong rounded-3xl p-5"
             style={{
-              border: "1px solid rgba(123,47,255,0.3)",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(123,47,255,0.1)",
+              border: "1px solid rgba(0,212,255,0.2)",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0,212,255,0.1)",
             }}
           >
             <div className="flex items-start justify-between mb-3">

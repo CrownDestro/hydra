@@ -1,6 +1,7 @@
 "use client";
+/* eslint-disable react-hooks/purity */
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GOAL_REACHED_MESSAGES } from "../types";
 
@@ -31,44 +32,54 @@ function createParticles(count: number): Particle[] {
     size: Math.random() * 6 + 3,
   }));
 }
-
 export default function Celebration({ active }: CelebrationProps) {
-  const message =
-    GOAL_REACHED_MESSAGES[Math.floor(Math.random() * GOAL_REACHED_MESSAGES.length)];
+  const message = useMemo(() => GOAL_REACHED_MESSAGES[Math.floor(Math.random() * GOAL_REACHED_MESSAGES.length)], []);
+
+  const particles = useMemo(() => {
+    return Array.from({ length: 40 }).map((_, i) => ({
+      id: i,
+      x: (Math.random() - 0.5) * 800,
+      y: (Math.random() - 0.5) * 800,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      size: Math.random() * 6 + 3,
+      rotate2: Math.random() * 360,
+      rotate3: Math.random() * 720,
+      duration: 2 + Math.random(),
+      delay: Math.random() * 0.3,
+    }));
+  }, []);
 
   return (
     <AnimatePresence>
       {active && (
         <motion.div
-          className="fixed inset-0 pointer-events-none z-50 overflow-hidden"
+          className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center overflow-hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
           {/* Particles */}
-          {createParticles(40).map((p) => (
+          {particles.map((p) => (
             <motion.div
               key={p.id}
               className="absolute rounded-full"
               style={{
-                left: `${p.x}%`,
-                top: `${p.y}%`,
                 width: p.size,
                 height: p.size,
                 backgroundColor: p.color,
                 boxShadow: `0 0 ${p.size * 2}px ${p.color}`,
               }}
               animate={{
-                x: [0, p.vx * 20, p.vx * 40],
-                y: [0, p.vy * 10, p.vy * 10 + 200],
+                x: [0, p.x],
+                y: [0, p.y],
                 opacity: [1, 1, 0],
                 scale: [1, 1.2, 0],
-                rotate: [0, Math.random() * 360, Math.random() * 720],
+                rotate: [0, p.rotate2, p.rotate3],
               }}
               transition={{
-                duration: 2 + Math.random(),
+                duration: p.duration,
                 ease: "easeOut",
-                delay: Math.random() * 0.3,
+                delay: p.delay,
               }}
             />
           ))}

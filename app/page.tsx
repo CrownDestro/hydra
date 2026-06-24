@@ -103,6 +103,7 @@ export default function HydraApp() {
 
   useEffect(() => {
     // Both of these are client-only — set after hydration completes
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPhase(getDayPhase());
     setDateLabel(
       new Date().toLocaleDateString("en-US", {
@@ -193,11 +194,11 @@ export default function HydraApp() {
       />
 
       {/* Main content */}
-      <div className="relative z-10 min-h-screen flex flex-col px-4 max-w-md mx-auto pb-32">
+      <div className="relative z-10 min-h-screen px-4 pb-32 lg:pb-12 max-w-7xl mx-auto flex flex-col lg:h-screen lg:overflow-hidden">
 
         {/* ── Header ── */}
         <motion.header
-          className="flex items-center justify-between pt-14 pb-2"
+          className="flex items-center justify-between pt-14 pb-4 lg:pt-8 lg:pb-6"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
@@ -226,100 +227,108 @@ export default function HydraApp() {
           />
         </motion.header>
 
-        {/* ── 3D Bottle + Progress Ring ── */}
-        <motion.div
-          className="relative flex items-center justify-center mt-2 mb-1 mx-auto"
-          style={{ width: bottleSize, height: bottleSize }}
-          initial={{ opacity: 0, scale: 0.88 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, ease: "easeOut", delay: 0.08 }}
-        >
-          <ProgressRing progress={progress} size={bottleSize} strokeWidth={2.5} />
-
-          <motion.div
-            className="w-full h-full"
-            animate={{ x: mouse.x * 7, y: mouse.y * 5 }}
-            transition={{ type: "spring", stiffness: 55, damping: 24 }}
-          >
-            <Suspense
-              fallback={
-                <div className="w-full h-full flex items-center justify-center">
-                  <motion.div
-                    className="w-14 h-14 rounded-full border border-cyan-400/25"
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.6, 0.25] }}
-                    transition={{ duration: 1.6, repeat: Infinity }}
-                  />
-                </div>
-              }
+        <div className="flex-1 flex flex-col lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center">
+          
+          {/* ── LEFT COLUMN: 3D Bottle + Progress Ring ── */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center">
+            <motion.div
+              className="relative flex items-center justify-center mt-2 mb-1 mx-auto w-full max-w-[400px] aspect-square"
+              initial={{ opacity: 0, scale: 0.88 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.75, ease: "easeOut", delay: 0.08 }}
             >
-              <WaterBottle3D progress={progress} justDrank={justDrank} />
-            </Suspense>
-          </motion.div>
+              <div className="absolute inset-0">
+                <ProgressRing progress={progress} strokeWidth={3} />
+              </div>
 
-          {/* Percentage overlay */}
-          <div className="absolute inset-0 flex flex-col items-center justify-end pb-10 pointer-events-none">
-            <motion.span
-              key={Math.round(progress * 100)}
-              className="text-4xl font-bold text-white/88 leading-none"
-              style={{
-                fontFamily: "var(--font-mono)",
-                textShadow: "0 0 24px rgba(0,212,255,0.55)",
-              }}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              {Math.round(progress * 100)}
-              <span className="text-lg text-white/35 font-normal">%</span>
-            </motion.span>
+              <motion.div
+                className="absolute inset-0 pointer-events-none"
+                animate={{ x: mouse.x * 7, y: mouse.y * 5 }}
+                transition={{ type: "spring", stiffness: 55, damping: 24 }}
+              >
+                <Suspense
+                  fallback={
+                    <div className="w-full h-full flex items-center justify-center">
+                      <motion.div
+                        className="w-14 h-14 rounded-full border border-cyan-400/25"
+                        animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.6, 0.25] }}
+                        transition={{ duration: 1.6, repeat: Infinity }}
+                      />
+                    </div>
+                  }
+                >
+                  <WaterBottle3D progress={progress} justDrank={justDrank} />
+                </Suspense>
+              </motion.div>
+
+              {/* Percentage overlay */}
+              <div className="absolute inset-0 flex flex-col items-center justify-end pb-[15%] pointer-events-none">
+                <motion.span
+                  key={Math.round(progress * 100)}
+                  className="text-5xl lg:text-6xl font-bold text-white/88 leading-none drop-shadow-lg"
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    textShadow: "0 0 32px rgba(0,212,255,0.6)",
+                  }}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  {Math.round(progress * 100)}
+                  <span className="text-xl text-white/40 font-normal">%</span>
+                </motion.span>
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
 
-        {/* ── Message ticker ── */}
-        <MessageTicker
-          message={currentMessage}
-          justDrank={justDrank}
-          userName={state.settings.userName}
-        />
+          {/* ── CENTER COLUMN: Drink controls ── */}
+          <div className="lg:col-span-3 flex flex-col items-center justify-center py-6 lg:py-0 space-y-8 z-20 relative">
+            <MessageTicker
+              message={currentMessage}
+              justDrank={justDrank}
+              userName={state.settings.userName}
+            />
 
-        {/* ── Stats cards ── */}
-        <motion.div
-          className="mt-3"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25 }}
-        >
-          <StatsCards
-            todayMl={todayMl}
-            settings={state.settings}
-            streak={streak}
-            todayLogs={todayLogs}
-            mounted={mounted}
-          />
-        </motion.div>
+            <motion.div
+              className="flex flex-col items-center w-full"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35 }}
+            >
+              <DrinkButton
+                onDrink={drinkWater}
+                servingMl={state.settings.defaultServingMl}
+                isGoalReached={isGoalReached}
+              />
+            </motion.div>
+          </div>
 
-        {/* ── Drink button ── */}
-        <motion.div
-          className="flex flex-col items-center py-5"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 }}
-        >
-          <DrinkButton
-            onDrink={drinkWater}
-            servingMl={state.settings.defaultServingMl}
-            isGoalReached={isGoalReached}
-          />
-        </motion.div>
+          {/* ── RIGHT COLUMN: Analytics, streak, history ── */}
+          <div className="lg:col-span-4 flex flex-col space-y-6 lg:max-h-[calc(100vh-160px)] lg:overflow-y-auto pb-10 lg:pr-2 lg:pb-0 scrollbar-hide">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+            >
+              <StatsCards
+                todayMl={todayMl}
+                settings={state.settings}
+                streak={streak}
+                todayLogs={todayLogs}
+                mounted={mounted}
+              />
+            </motion.div>
 
-        {/* ── Log history ── */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.55 }}
-        >
-          <LogHistory logs={state.logs} onUndo={undoLast} />
-        </motion.div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.55 }}
+              className="flex-1"
+            >
+              <LogHistory logs={state.logs} onUndo={undoLast} />
+            </motion.div>
+          </div>
+        </div>
       </div>
 
       {/* ── Overlays ── */}

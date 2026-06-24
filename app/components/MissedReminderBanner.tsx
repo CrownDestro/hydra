@@ -33,6 +33,7 @@ export default function MissedReminderBanner({
 
   useEffect(() => {
     if (show) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMessage(
         MISSED_REMINDER_MESSAGES[
           Math.floor(Math.random() * MISSED_REMINDER_MESSAGES.length)

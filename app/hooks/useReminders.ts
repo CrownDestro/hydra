@@ -53,6 +53,6 @@ export function useReminders(
       }
     };
   // activeHoursKey replaces the activeHours object in the dep array
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, [intervalMin, enabled, activeHoursKey]);
 }
